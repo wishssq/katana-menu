@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Приклад сайту доставки їжі</title>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#170d10;--plum:#28181d;--red:#d2271b;--deep:#8c1710;--paper:#f5e8d0;--gold:#ecb84f;--soft:#c9b3a4;--line:#dcc7a6;--pale:#ead9b8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--ink);color:var(--paper);font:16px/1.55 Rubik,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+body.has-cart{padding-bottom:76px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3,.logo,.price,dd{font-family:"Dela Gothic One",Rubik,"Arial Black",sans-serif;font-weight:400}
+h1,h2{line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(28px,4.2vw,44px)}
+a{color:inherit}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;min-height:44px}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.band{padding:clamp(44px,6vw,84px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border-radius:6px;background:var(--gold);color:var(--ink);font-weight:700;text-decoration:none}
+.btn:hover{background:#ffd37a}
+.sketch{background:var(--gold);color:var(--ink);text-align:center;font-size:14px;font-weight:500;padding:7px 16px}
+header{position:sticky;top:0;z-index:5;background:var(--ink);padding:8px max(5vw,16px)}
+header .in{display:flex;align-items:center;gap:26px}
+.logo{font-size:20px;text-decoration:none;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:24px}nav a{text-decoration:none;padding:10px 0}nav a:hover{color:var(--gold)}
+.cartbtn{background:var(--red);color:#fff;border-radius:6px;padding:0 18px;font-weight:700;white-space:nowrap}
+
+.hero{position:relative;overflow:hidden;background:linear-gradient(#170d10,#4a1218 62%,#8c1f17);padding:0 max(5vw,16px)}
+.hero .land{position:absolute;inset:auto 0 0;width:100%;height:46%}
+.hero .in{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:20px;min-height:min(680px,86vh)}
+.hero h1{font-size:clamp(34px,4.6vw,60px)}
+.hero p{font-size:18px;margin:18px 0 28px;max-width:36ch}
+.sam{display:block;width:100%;max-height:min(720px,90vh);align-self:end;margin-bottom:-6px}
+.kanji{position:absolute;right:-6px;top:26px;writing-mode:vertical-rl;font:30px/1 "Dela Gothic One",sans-serif;color:var(--gold)}
+.petal{animation:fall 13s linear infinite}
+@keyframes fall{from{transform:translate(0,-60px) rotate(0)}to{transform:translate(-160px,720px) rotate(400deg)}}
+.facts{display:flex;flex-wrap:wrap;gap:6px 26px;margin-top:26px;font-weight:500}
+.waves{display:block;width:100%;height:44px}
+
+.top{margin-bottom:34px}
+.tabs{display:flex;gap:4px;border-top:9px solid #6b3f22;margin-top:26px;padding:0 10px;max-width:720px}
+.tabs button{flex:1;background:var(--red);color:#fff;font-weight:700;padding:14px 4px 18px;height:64px;clip-path:polygon(0 0,100% 0,100% 100%,53% 100%,50% 72%,47% 100%,0 100%)}
+.tabs button:hover{background:#e8402f}
+.tabs [aria-pressed=true]{background:var(--paper);color:var(--ink);height:78px}
+.subs{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.subs button{background:var(--plum);border-radius:6px;padding:0 16px;font-size:15px}.subs [aria-pressed=true]{background:var(--gold);color:var(--ink);font-weight:700}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:24px;padding-top:30px}
+.item{display:flex;flex-direction:column;background:var(--plum);border-radius:10px;padding:0 20px 20px;overflow:hidden}
+.pic{margin:0 -20px;background:#100a0b;overflow:hidden}
+.pic img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;display:block;transition:transform .4s}
+.item:hover .pic img{transform:scale(1.05)}
+.nofoto{aspect-ratio:4/3;display:grid;place-items:center;font:64px "Dela Gothic One",sans-serif;color:#4a2a30}
+.pick{display:grid;gap:4px;font-size:14px;margin:auto 0 14px}.pick select{font:inherit;font-size:16px;color:var(--ink);background:var(--paper);border:0;border-radius:6px;min-height:44px;padding:0 10px}
+.item h3{font-size:20px;line-height:1.25;margin:14px 0 6px}
+.tag{display:inline-block;font:500 13px/1.6 Rubik,sans-serif;background:var(--red);color:#fff;border-radius:4px;padding:0 8px;margin-left:8px;vertical-align:3px}
+.item p{color:var(--soft);font-size:15px;margin-bottom:16px}
+.sizes{display:grid;grid-template-columns:repeat(var(--n),1fr);background:var(--ink);border-radius:6px;padding:4px;margin:auto 0 14px}
+.sizes button{background:none;border-radius:4px;font-size:15px}
+.sizes [aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:700}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:12px}.buy.solo{margin-top:auto}
+.price{font-size:21px;white-space:nowrap;color:var(--gold)}
+.add{background:var(--red);color:#fff;font-weight:700;border-radius:6px;padding:0 20px}.add:hover{background:#e8402f}
+.qty{display:flex;align-items:center;background:var(--paper);color:var(--ink);border-radius:6px}
+.qty button{width:44px;background:none;font-size:22px;font-weight:700}.qty b{min-width:24px;text-align:center}
+.src{color:var(--soft);font-size:14px;margin-top:34px;max-width:75ch}
+
+.deliv{background:var(--paper);color:var(--ink)}
+.deliv .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:36px 60px;align-items:start}
+.deliv p{margin-top:16px;max-width:42ch}
+dl{margin:0;display:grid;grid-template-columns:1fr 1fr;gap:28px 32px}
+dt{font-weight:500}dd{margin:0;font-size:clamp(25px,3.6vw,42px);line-height:1.2;color:var(--red)}
+.feast{background:var(--red);color:#fff;position:relative;overflow:hidden}
+.feast .in{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:30px;align-items:center}
+.feast p{font-size:18px;margin:14px 0 24px;max-width:46ch}
+#feastPic{display:grid;grid-template-columns:1fr 1fr;gap:10px}#feastPic img{width:100%;height:auto;display:block;border-radius:8px;background:#100a0b}#feastPic img:first-child{grid-column:1/-1}
+footer .in{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+footer b{display:block;font-size:18px;margin-bottom:6px;color:var(--gold)}
+
+.bar{position:fixed;inset:auto 0 0;z-index:6;padding:10px 16px;background:var(--ink);display:none}
+.bar button{width:100%;display:flex;justify-content:space-between;align-items:center;min-height:54px;background:var(--gold);color:var(--ink);border-radius:6px;padding:0 20px;font-weight:700}
+dialog{border:0;padding:0;margin:0 0 0 auto;width:min(480px,100%);max-width:none;height:100dvh;max-height:none;background:var(--paper);color:var(--ink);--soft:#6f5442}
+dialog :focus-visible{outline-color:#1c5fd6}
+dialog::backdrop{background:#0b0507c9}
+.dh{position:sticky;top:0;z-index:1;background:var(--ink);color:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px}
+.dh h2{font-size:22px}.x{width:44px;flex:none;background:var(--red);color:#fff;border-radius:6px;font-size:22px}
+.db{padding:20px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.row small{display:block;color:var(--soft);font-size:14px}.row .qty{background:var(--pale)}
+.sum{display:flex;justify-content:space-between;padding-top:10px}.sum.t{font-size:22px;font-weight:700}
+.note{background:var(--pale);color:var(--ink);border-radius:6px;padding:12px 14px;margin-top:14px;font-size:15px}
+form{display:grid;gap:14px;margin-top:26px}
+fieldset{border:0;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}legend{font-weight:500;margin-bottom:6px;padding:0}
+.ch{position:relative}.ch input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.ch span{display:grid;place-items:center;min-height:48px;border:2px solid var(--line);border-radius:6px}
+.ch input:checked+span{border-color:var(--red);background:#fff8ea;font-weight:700}
+.ch input:focus-visible+span{outline:3px solid #1c5fd6;outline-offset:2px}
+.f{display:grid;gap:5px;font-weight:500}
+.f input,.f textarea{width:100%;min-height:48px;border:2px solid var(--line);border-radius:6px;padding:10px 14px;background:#fffaf0;font-weight:400}
+.f [aria-invalid=true]{border-color:var(--red)}.err{color:#b01d13;font-size:14px;font-weight:500}
+form .btn{width:100%;background:var(--red);color:#fff}form .btn:hover{background:var(--deep)}
+form .btn:disabled{background:var(--line);color:var(--soft);cursor:default}
+.msg{background:#cfdde6;border-radius:8px;padding:16px;margin:18px 0}
+.msg pre{margin:0;background:#fff;border-radius:4px 14px 14px;padding:14px;font:15px/1.5 Rubik,Arial,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:760px){
+ nav,.cartbtn{display:none}.bar.on{display:block}
+ .hero .in{grid-template-columns:minmax(0,1fr);padding-top:30px;gap:10px;min-height:0}
+ .sam{width:112%;margin:0 -6% -6px}
+ .hero .land{height:150px}
+ .kanji{top:auto;bottom:46%;right:0;font-size:24px}
+ .tabs{padding:0 4px;gap:3px}.tabs button{font-size:12.5px;letter-spacing:-.01em;padding-inline:0}.subs button{padding:0 13px}
+ .deliv .in,.feast .in,footer .in{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:620px){
+ #grid{grid-template-columns:minmax(0,1fr);gap:16px;padding-top:0}
+ .item{display:grid;grid-template-columns:116px minmax(0,1fr);column-gap:16px;grid-template-rows:auto 1fr;align-items:start;padding:16px}
+ .item .pic{margin:0;grid-row:1/3;border-radius:8px}.pic img,.nofoto{aspect-ratio:1}.pic img{object-fit:contain}.nofoto{font-size:44px}.item h3{margin-top:2px;font-size:18px}
+ .item .sizes,.item .pick,.item .buy{grid-column:1/-1}.item .pick{margin-top:12px}.item .sizes{margin-top:12px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<p class="sketch">Приклад сайту, а не діючий заклад. Замовлення тут не приймаються.</p>
+<header><div class="in">
+ <a class="logo" href="#home">Ваш логотип</a>
+ <nav aria-label="Розділи"><a href="#menu">Меню</a><a href="#delivery">Доставка</a><a href="#feast">Банкети</a><a href="#contacts">Контакти</a></nav>
+ <button class="cartbtn" data-open>Кошик<span id="cartsum"></span></button>
+</div></header>
+<main>
+<section class="hero" id="home">
+ <svg class="land" viewBox="0 0 1200 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <path d="M0 250 170 120 270 190 430 30Q450 14 470 30L640 200 760 130 900 220 1010 150 1200 260V320H0Z" fill="#6f1a1a"/>
+  <path d="M430 30Q450 14 470 30L517 77 488 70 470 96 448 68 424 92 404 74 383 77Z" fill="#f5e8d0"/>
+  <path d="M0 290Q160 210 340 262T700 250T1200 272V320H0Z" fill="#3a1016"/>
+ </svg>
+ <div class="in">
+  <div>
+   <h1>Піца, гостра як катана</h1>
+   <p>Піца, суші та бургери з доставкою додому. Зберіть замовлення просто на сайті, без листування й дзвінків.</p>
+   <a class="btn" href="#menu">Обрати страви</a>
+   
+  </div>
+  <div id="heroPic"></div>
+  <span class="kanji" lang="ja" aria-hidden="true">刀ピザ</span>
+ </div>
+</section>
+<svg class="waves" aria-hidden="true"><defs><pattern id="sg" width="44" height="22" patternUnits="userSpaceOnUse"><rect width="44" height="22" fill="#8c1710"/><g fill="none" stroke="#ecb84f" stroke-width="1.6"><g id="w"><circle cx="22" cy="22" r="20" fill="#8c1710"/><circle cx="22" cy="22" r="13"/><circle cx="22" cy="22" r="6"/></g><g fill="#8c1710"><circle cx="0" cy="33" r="20"/><circle cx="0" cy="33" r="13"/><circle cx="44" cy="33" r="20"/><circle cx="44" cy="33" r="13"/></g></g></pattern></defs><rect width="100%" height="44" fill="url(#sg)"/></svg>
+
+<section class="band" id="menu"><div class="in">
+ <div class="top"><h2>Меню</h2><div class="tabs" id="tabs" role="group" aria-label="Категорії"></div><div class="subs" id="subs" role="group" aria-label="Види піци"></div></div>
+ <div id="grid"></div>
+ <p class="src" id="eel" hidden>Вугор може містити маленькі кісточки. Це особливість цієї риби, вони їстівні.</p>
+ <p class="src">Меню й фото: Instagram Samurai Pizza. Показані як приклад оформлення, ціни можуть відрізнятися від чинних.</p>
+</div></section>
+
+<section class="band deliv" id="delivery"><div class="in">
+ <div><h2>Доставка й оплата</h2><p>Доставляємо або готуємо на самовивіз. Умови на цій сторінці наведені для прикладу.</p></div>
+ <dl id="terms"></dl>
+</div></section>
+
+<section class="band feast" id="feast"><div class="in">
+ <div><h2>Банкети й корпоративи</h2><p>Зберіть своїх за одним столом: піца, суші, салати й гаряче. Тут буде ваш номер, щоб гості могли обговорити дату й меню.</p><a class="btn" href="#menu">Переглянути меню</a></div>
+ <div id="feastPic"></div>
+</div></section>
+</main>
+<footer class="band" id="contacts"><div class="in">
+ <div><b>Адреса</b>Тут буде адреса вашого закладу</div>
+ <div><b>Телефон</b>Тут буде ваш номер</div>
+ <div><b>Соцмережі</b>Тут буде посилання на ваш Instagram</div>
+</div></footer>
+<div class="bar" id="bar"><button data-open><span id="barn"></span><span id="bars"></span></button></div>
+
+<dialog id="dlg" aria-labelledby="dt">
+ <div class="dh"><h2 id="dt">Кошик</h2><button class="x" id="close" aria-label="Закрити">×</button></div>
+ <div class="db">
+  <div id="cartView">
+   <div id="lines"></div>
+   <form id="form" novalidate>
+    <fieldset><legend>Як отримати</legend>
+     <label class="ch"><input type="radio" name="way" id="way-d" value="d" checked><span>Доставка</span></label>
+     <label class="ch"><input type="radio" name="way" id="way-p" value="p"><span>Самовивіз</span></label>
+    </fieldset>
+    <label class="f">Ім’я<input id="name" autocomplete="name"></label>
+    <label class="f">Телефон<input id="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="0XX XXX XX XX"></label>
+    <label class="f" id="addrBox">Адреса<input id="addr" autocomplete="street-address" placeholder="Вулиця, будинок, квартира"></label>
+    <fieldset><legend>Оплата при отриманні</legend>
+     <label class="ch"><input type="radio" name="pay" id="pay-c" value="Готівка" checked><span>Готівка</span></label>
+     <label class="ch"><input type="radio" name="pay" id="pay-k" value="Картка"><span>Картка</span></label>
+    </fieldset>
+    <label class="f">Коментар<textarea id="note" rows="2" placeholder="Під’їзд, алергія, решта з 1000 грн"></textarea></label>
+    <div id="totals" aria-live="polite"></div>
+    <button class="btn" id="send">Замовити</button>
+   </form>
+  </div>
+  <div id="doneView" hidden>
+   <p>Так на справжньому сайті виглядатиме замовлення, яке одразу приходитиме вам в Telegram:</p>
+   <div class="msg"><pre id="msg"></pre></div>
+   <p class="note">Це приклад, тому замовлення нікуди не надіслано.</p>
+   <p style="margin-top:18px"><button class="btn" id="again">Повернутися до меню</button></p>
+  </div>
+ </div>
+</dialog>
+
+<script>
+{
+/* ===== Умови та меню ===== */
+const CFG={min:250,fee:50,free:600,key:'menu-demo-cart'};
+const MENU=[
+ {id:'marg',cat:'pizza',n:'Маргарита',d:'Соус помадора, помідор, моцарела, гауда',p:[200,330],veg:1},
+ {id:'pap',cat:'pizza',n:'Папероні',d:'Соус помадора, моцарела, чорізо (гостра), пармезан, рукола, гауда',p:[275,455],tag:'Гостра'},
+ {id:'papm',cat:'pizza',n:'Папероні з печерицями',d:'Соус вершковий, моцарела, шампіньйони, папероні, помідор, пармезан',p:[285,470],tag:'Новинка'},
+ {id:'four',cat:'pizza',n:'4 сири',d:'Соус вершковий, моцарела, дор блю, пармезан, гауда, міні-моцарела',p:[285,475],veg:1},
+ {id:'seas',cat:'pizza',n:'4 сезони',d:'Соус помадора, курка смажена, печериці, шинка, перець болгарський, салямі, цибуля маринована, бекон, помідор, моцарела, гауда, маслини',p:[275,455]},
+ {id:'meat4',cat:'pizza',n:'4 м’яса',d:'Соус помадора, моцарела, гауда, шинка, бекон, салямі, мисливські ковбаски, помідор, прованські трави',p:[290,480],tag:'Новинка'},
+ {id:'asor',cat:'pizza',n:'М’ясне асорті',d:'Соус помадора, салямі, мисливські ковбаски, папероні, моцарела, гауда',p:[285,470]},
+ {id:'full',cat:'pizza',n:'М’ясний фул',d:'Соус помадора, салямі, курка смажена, бекон, маринована цибуля, гауда, моцарела',p:[290,480]},
+ {id:'diav',cat:'pizza',n:'Диявола',d:'Соус помадора, чорізо (гостра), філе смажене, мисливські ковбаски, помідор, халапеньйо, моцарела, гауда',p:[310,510],tag:'Гостра'},
+ {id:'pros',cat:'pizza',n:'Прошуто',d:'Соус помадора, моцарела, прошуто, рукола, пармезан, чері, маслини, соус бальзамік',p:[310,510]},
+ {id:'capr',cat:'pizza',n:'Капричоза',d:'Соус помадора, фірмовий часниковий соус, моцарела, шинка, мисливські ковбаски, помідор, шампіньйони мариновані',p:[290,480]},
+ {id:'bbq',cat:'pizza',n:'BBQ',d:'Соус BBQ, курка смажена, бекон, цибуля маринована, сулугуні, моцарела, гауда',p:[290,480]},
+ {id:'evro',cat:'pizza',n:'Європейська',d:'Соус помадора, моцарела, салямі, печериці, каперси, мисливські ковбаски, рукола, пармезан',p:[295,490]},
+ {id:'carb',cat:'pizza',n:'Карбонара',d:'Соус вершковий, моцарела, бекон, помідор чері, гауда, пармезан',p:[255,425]},
+ {id:'gurm',cat:'pizza',n:'Гурман',d:'Соус вершковий, моцарела, шинка, салямі, курка смажена, гауда',p:[260,429],tag:'Новинка'},
+ {id:'neap',cat:'pizza',n:'Неаполітано',d:'Соус вершковий, моцарела, печериці, шинка, філе копчене, помідор, цибуля маринована, гауда',p:[270,450],tag:'Новинка'},
+ {id:'pest',cat:'pizza',n:'З соусом песто',d:'Соус вершковий, моцарела, гауда, печериці, бекон, копчена курка, соус песто',p:[300,510],tag:'Новинка'},
+ {id:'amer',cat:'pizza',n:'Американо',d:'Соус помадора, моцарела, салямі, мисливські ковбаски, картопля фрі, гауда',p:[275,455]},
+ {id:'bava',cat:'pizza',n:'Баварська',d:'Соус помадора, моцарела, гауда, мисливські ковбаски, огірок маринований, цибуля маринована',p:[260,429]},
+ {id:'sely',cat:'pizza',n:'Селянська',d:'Соус помадора, моцарела, курка смажена, мисливські ковбаски, огірок маринований, цибуля маринована, рукола',p:[270,450]},
+ {id:'chee',cat:'pizza',n:'Чізбургер',d:'Соус помадора, моцарела, філе смажене, філе копчене, огірок маринований, цибуля маринована, чедер',p:[280,430]},
+ {id:'cezp',cat:'pizza',n:'Цезар',d:'Соус помадора, моцарела, гауда, філе смажене, бекон смажений, помідор чері, мікс салату, соус цезар, пармезан',p:[295,490]},
+ {id:'grib',cat:'pizza',n:'Грибна курочка',d:'Соус помадора, курка смажена, печериці, помідор, моцарела, гауда',p:[260,429]},
+ {id:'zhul',cat:'pizza',n:'Жульєн',d:'Соус вершковий, печериці, курка смажена, гауда, моцарела',p:[270,450]},
+ {id:'corn',cat:'pizza',n:'Куряча з кукурудзою та шинкою',d:'Соус помадора, курка смажена, шинка, кукурудза, моцарела, гауда',p:[250,420]},
+ {id:'hawa',cat:'pizza',n:'Гавайська',d:'Соус вершковий, курка копчена, ананаси, моцарела, пармезан, гауда',p:[255,425]},
+ {id:'hawk',cat:'pizza',n:'Гавайська з креветками',d:'Соус вершковий, моцарела, ананаси, креветка, чері, соус світ чилі, рукола, пармезан',p:[250,420],tag:'Новинка'},
+ {id:'seap',cat:'pizza',n:'З морепродуктами',d:'Соус помадора, моцарела, гауда, креветка, морський мікс, помідор, маринована цибуля, рукола',p:[345,569]},
+ {id:'mors',cat:'pizza',n:'Морська з лососем та тунцем',d:'Соус вершковий, моцарела, лосось смажений, помідор чері, тунець, гауда, оливки, рукола, пармезан',p:[280,470]},
+ {id:'pear',cat:'pizza',n:'Груша горгонзола',d:'Соус вершковий, моцарела, груша, горгонзола, пармезан, міні-моцарела',p:[290,480],veg:1},
+ {id:'vege',cat:'pizza',n:'Вегетаріанська',d:'Соус помадора, моцарела, гауда, шампіньйони смажені, помідор, оливки, перець болгарський, прованські трави',p:[240,410],veg:1},
+ {id:'calz',cat:'pizza',n:'Кальцоне',d:'Соус вершковий, салямі, горгонзола, цибуля маринована, моцарела, гауда, пармезан',p:[250,420]},
+ {id:'r_fil',cat:'sushi',g:'roll',n:'Класична Філадельфія з лососем',d:'Рис, норі, сир філадельфія, огірок, авокадо, лосось, червона ікра, 310 г',p:[320]},
+ {id:'r_fik',cat:'sushi',g:'roll',n:'Класична Філадельфія з креветкою',d:'Рис, норі, сир філадельфія, огірок, авокадо, тигрова креветка, червона ікра тобіко, 300 г',p:[330]},
+ {id:'r_fiv',cat:'sushi',g:'roll',n:'Класична Філадельфія з вугрем',d:'Рис, норі, сир філадельфія, огірок, авокадо, вугор, соус унагі, кунжут, 310 г',p:[345]},
+ {id:'r_tun',cat:'sushi',g:'roll',n:'Рол Туна Кандзі',d:'Рис, норі, сир філадельфія, огірок, авокадо, тунець, чорна ікра тобіко, соус світ чилі, стружка тунця, 320 г',p:[345]},
+ {id:'r_aka',cat:'sushi',g:'roll',n:'Рол Акаї Камі',d:'Рис, норі, лосось, авокадо, креветка, солодкий чилі, 400 г',p:[550],tag:'Premium'},
+ {id:'r_ens',cat:'sushi',g:'roll',n:'Рол Енсо',d:'Рис, норі, сир філадельфія, вугор, омлет томаго, салат чука, лосось, горіховий соус, 330 г',p:[560],tag:'Premium'},
+ {id:'r_sak',cat:'sushi',g:'roll',n:'Рол Сакана',d:'Рис, норі, сир філадельфія, смажений лосось wok, огірок, червона ікра тобіко, 310 г',p:[325]},
+ {id:'r_bus',cat:'sushi',g:'roll',n:'Рол Бусідо',d:'Норі, рис, лосось, краб мікс, авокадо, японський майонез, червона ікра, червона ікра тобіко, 300 г',p:[355]},
+ {id:'r_kio',cat:'sushi',g:'roll',n:'Рол Кіото',d:'Рис, норі, сир філадельфія, лосось, сніжний краб, лист салату, соус спайсі, сублімована малина, 310 г',p:[335]},
+ {id:'r_kur',cat:'sushi',g:'roll',n:'Рол Куро Хана',d:'Чорний рис, огірок, норі, сир філадельфія, тигрова креветка, червона ікра тобіко, тунець, соуси спайсі та унагі, 310 г',p:[369]},
+ {id:'r_yam',cat:'sushi',g:'roll',n:'Рол Ямато',d:'Рис, норі, лосось, окунь ізумідай, лист салату, огірок, ікра тобіко, соус спайсі, 300 г',p:[330]},
+ {id:'r_iny',cat:'sushi',g:'roll',n:'Рол Інь-Янь',d:'Норі, чорний і білий рис, креветка, огірок, соус спайсі, вугор, авокадо, соус унагі, 320 г',p:[315]},
+ {id:'r_yum',cat:'sushi',g:'roll',n:'Рол Юмі з лососем',d:'Рис, норі, сир фета, лосось, лист салату, кріп, огірок, японський майонез, 300 г',p:[350]},
+ {id:'r_hat',cat:'sushi',g:'roll',n:'Рол Хаторі',d:'Чорний рис, норі, сир філадельфія, авокадо, огірок, вугор, лист салату, соус унагі, кунжут, зелена цибуля, соус спайсі, 310 г',p:[360]},
+ {id:'r_kab',cat:'sushi',g:'roll',n:'Рол Кабуто',d:'Рис, норі, тостерний сир, сир філадельфія, авокадо, омлет томаго, лосось, червона ікра, спайсі майонез, 310 г',p:[310]},
+ {id:'r_kat',cat:'sushi',g:'roll',n:'Рол Катана',d:'Чорний рис, норі, сир філадельфія, ікра тобіко, креветка, тунець, червона ікра, кандурин, 390 г',p:[355]},
+ {id:'r_hmt',cat:'sushi',g:'roll',n:'Рол Хатамото',d:'Чорний рис, норі, сир філадельфія, тигрова креветка, авокадо, нитки чилі, морський гребінець, ікра тобіко, соус спайсі, 300 г',p:[385]},
+ {id:'r_tak',cat:'sushi',g:'roll',n:'Рол Такеда',d:'Чорний рис, норі, сир філадельфія, вугор, лист салату, огірок, чорно-білий кунжут, морський гребінець, соус спайсі, червона ікра, 300 г',p:[360]},
+ {id:'r_fud',cat:'sushi',g:'roll',n:'Рол Фудзін',d:'Рис, норі, сир філадельфія, копчений лосось, огірок, лист салату, червона та чорна ікра тобіко, 300 г',p:[300]},
+ {id:'r_miy',cat:'sushi',g:'roll',n:'Рол Міямото',d:'Рис, норі, слайси авокадо, сир філадельфія, вугор, лосось, огірок, соус унагі, чорний і білий кунжут, 300 г',p:[310]},
+ {id:'r_mit',cat:'sushi',g:'roll',n:'Рол Сакура-но-міті',d:'Рис, норі, сир філадельфія, лист салату, креветка в темпурі, сир чедер, соус унагі, пармезан, 300 г',p:[355]},
+ {id:'r_ama',cat:'sushi',g:'roll',n:'Рол Амацу',d:'Рис, норі, огірок, авокадо, лист салату, сир фета, соус спайсі, 300 г',p:[235]},
+ {id:'r_yar',cat:'sushi',g:'roll',n:'Рол Ярі',d:'Чорний рис, норі, авокадо, сир філадельфія, вугор, лосось, огірок, соус унагі, кунжут, 300 г',p:[325]},
+ {id:'r_hai',cat:'sushi',g:'roll',n:'Рол Хайку',d:'Рис, норі, сир філадельфія, тигрова креветка, огірок, вугор, соус унагі, пластівці мигдалю, 300 г',p:[345]},
+ {id:'r_chi',cat:'sushi',g:'roll',n:'Рол Чизу Торі',d:'Рис, норі, сир філадельфія, тостерний сир, пармезан, соус унагі, 300 г',p:[235]},
+ {id:'r_tin',cat:'sushi',g:'roll',n:'Рол Тінь і Світло',d:'Чорний і білий рис, сир філадельфія, норі, лосось, огірок, червона ікра, сусальне золото, соус унагі, 380 г',p:[385]},
+ {id:'r_ron',cat:'sushi',g:'roll',n:'Ронін Ебі',d:'Рис, норі, сир філадельфія, манго, лист салату, креветка в темпурі, смажений лосось, соуси спайсі та унагі, 300 г',p:[355]},
+ {id:'r_oda',cat:'sushi',g:'roll',n:'Рол Ода',d:'Чорний рис, норі, сир філадельфія, креветка в темпурі, смажений лосось, салат чука, соус спайсі, червона ікра тобіко, рисові кульки, 310 г',p:[345]},
+ {id:'r_tuk',cat:'sushi',g:'roll',n:'Рол з тунцем та креветкою',d:'Рис, норі, креветка, сир філадельфія, авокадо, соус унагі, тунець, 280 г',p:[340]},
+ {id:'r_ta1',cat:'sushi',g:'roll',n:'Рол Тайфу з крабовим міксом',d:'Рис, норі, смажений лосось, крабовий мікс, червона ікра тобіко, огірок, сир чедер, соус унагі, 310 г',p:[340]},
+ {id:'r_ta2',cat:'sushi',g:'roll',n:'Рол Тайфу з манго',d:'Рис, норі, сир філадельфія, авокадо, тунець, лосось, манго, соус світ чилі, 300 г',p:[340]},
+ {id:'r_kai',cat:'sushi',g:'roll',n:'Рол Кайхо',d:'Чорний рис, норі, сир філадельфія, тунець, дайкон, авокадо, стружка тунця, лист салату, 320 г',p:[325]},
+ {id:'r_sam',cat:'sushi',g:'roll',n:'Рол Самурай Ебі',d:'Чорний рис, норі, сир філадельфія, креветка, дайкон, лист салату, соус світ чилі, 320 г',p:[370]},
+ {id:'r_mag',cat:'sushi',g:'roll',n:'Рол Магуро Ебі',d:'Рис, тунець, креветка панко, сир філадельфія, лист салату, 310 г',p:[365]},
+ {id:'r_cal',cat:'sushi',g:'roll',n:'Каліфорнія з крабовим міксом та лососем',d:'Рис, норі, сир філадельфія, крабовий мікс, ікра тобіко, огірок, лосось, соус спайсі, 300 г',p:[350]},
+ {id:'bak3',cat:'sushi',g:'bake',n:'Запечений рол з мідіями та креветками',d:'Рис, норі, сир філадельфія, огірок, креветка, мідії, соус спайсі, червона ікра тобіко, соус унагі, пармезан, 330 г',p:[375]},
+ {id:'bak4',cat:'sushi',g:'bake',n:'Запечений рол з лососем',d:'Рис, норі, сир філадельфія, огірок, лосось, соуси спайсі та унагі, кунжут, 310 г',p:[340]},
+ {id:'bak5',cat:'sushi',g:'bake',n:'Запечений рол з креветкою',d:'Рис, норі, сир філадельфія, огірок, креветка, тобіко, соуси спайсі та унагі, кунжут, 310 г',p:[355]},
+ {id:'bak1',cat:'sushi',g:'bake',n:'Запечений рол з тунцем',d:'Рис, норі, огірок, сир філадельфія, тунець, плавлений сир, ікра тобіко, соус спайсі, 310 г',p:[345]},
+ {id:'bak2',cat:'sushi',g:'bake',n:'Запечений рол з вугрем',d:'Рис, норі, ікра тобіко, сир філадельфія, огірок, вугор, соус унагі, 300 г',p:[355]},
+ {id:'tem5',cat:'sushi',g:'temp',n:'Темпура з креветкою та крабовим міксом',d:'Рис, норі, сир філадельфія, креветка, соус унагі, крабовий мікс, соус спайсі, червона ікра тобіко, 350 г',p:[345]},
+ {id:'tem6',cat:'sushi',g:'temp',n:'Рол Унагі Темпура',d:'Рис, норі, сир філадельфія, огірок, вугор, червона ікра тобіко, соус унагі, 350 г',p:[345]},
+ {id:'tem7',cat:'sushi',g:'temp',n:'Рол Темпура Туна',d:'Рис, норі, сир філадельфія, тунець, авокадо, стружка тунця, світ чилі, 350 г',p:[335]},
+ {id:'tem1',cat:'sushi',g:'temp',n:'Рол Темпура Кумо',d:'Рис, норі, сир філадельфія, лосось, авокадо, панко, соус спайсі, 350 г',p:[330]},
+ {id:'tem2',cat:'sushi',g:'temp',n:'Рол Темпура Тора',d:'Рис, норі, тигрова креветка, ікра тобіко, сир філадельфія, огірок, сухарі панко, світ чилі, 350 г',p:[335]},
+ {id:'tem3',cat:'sushi',g:'temp',n:'Рол Темпура Чіз',d:'Рис, норі, тостерний сир, сирний соус, сир філадельфія, пармезан, сухарі панко, соус унагі, 350 г',p:[315]},
+ {id:'tem4',cat:'sushi',g:'temp',n:'Рол Темпура Сайто',d:'Рис, норі, лосось, тунець, огірок, сухарі панко, світ чилі, 290 г',p:[335]},
+ {id:'mak1',cat:'sushi',g:'maki',n:'Сяке Макі',d:'Рис, норі, лосось, японський майонез, 150 г',p:[175]},
+ {id:'mak2',cat:'sushi',g:'maki',n:'Унагі Макі',d:'Рис, норі, соус унагі, вугор, 150 г',p:[195]},
+ {id:'mak3',cat:'sushi',g:'maki',n:'Макі Чука',d:'Рис, норі, салат чука, горіховий соус, 150 г',p:[150]},
+ {id:'mak4',cat:'sushi',g:'maki',n:'Тай Макі',d:'Рис, норі, окунь ізумідай, ікра тобіко, 150 г',p:[165]},
+ {id:'mak5',cat:'sushi',g:'maki',n:'Хотате Макі',d:'Рис, норі, соус спайсі, морський гребінець, червона ікра тобіко, 150 г',p:[195]},
+ {id:'mak6',cat:'sushi',g:'maki',n:'Магуро Макі',d:'Рис, норі, тунець, стружка тунця, 150 г',p:[185]},
+ {id:'mak7',cat:'sushi',g:'maki',n:'Кані Макі',d:'Рис, норі, сніжний краб, соус світ чилі, 150 г',p:[170]},
+ {id:'gun1',cat:'sushi',g:'gun',n:'Гункан з креветкою',d:'Рис, слайси огірка, креветка, соус спайсі, червона ікра тобіко, 70 г',p:[100],f:'gunk'},
+ {id:'gun2',cat:'sushi',g:'gun',n:'Гункан з лососем',d:'Рис, слайси огірка, лосось, соус спайсі, червона ікра, 70 г',p:[85],f:'gunk'},
+ {id:'gun3',cat:'sushi',g:'gun',n:'Гункан з тунцем',d:'Рис, слайси огірка, тунець, соус спайсі, червона ікра тобіко, 70 г',p:[90],f:'gunk'},
+ {id:'gun4',cat:'sushi',g:'gun',n:'Гункан з чукою',d:'Рис, слайси огірка, салат чука, горіховий соус, 70 г',p:[60],f:'gunk'},
+ {id:'gun5',cat:'sushi',g:'gun',n:'Гункан зі смаженими мідіями',d:'Рис, слайси огірка, смажені мідії, сир філадельфія, пармезан, 70 г',p:[95],f:'gunk'},
+ {id:'gun6',cat:'sushi',g:'gun',n:'Гункан з морським гребінцем',d:'Рис, слайси огірка, соус спайсі, морський гребінець, червона ікра тобіко, 70 г',p:[90],f:'gunk'},
+ {id:'gun7',cat:'sushi',g:'gun',n:'Гункан з вугрем',d:'Рис, слайси огірка, вугор, соус унагі, кунжут, соус спайсі, 70 г',p:[85],f:'gunk'},
+ {id:'sbu1',cat:'sushi',g:'sbur',n:'Суші бургер з лососем',d:'Рис, норі, сир філадельфія, лосось, огірок, лист салату, соуси унагі та спайсі, 450 г',p:[365]},
+ {id:'sbu2',cat:'sushi',g:'sbur',n:'Суші бургер з тунцем',d:'Рис, норі, сир філадельфія, огірок, лист салату, тунець, соус спайсі, 450 г',p:[365]},
+ {id:'sbu3',cat:'sushi',g:'sbur',n:'Суші бургер з вугрем',d:'Рис, норі, сир філадельфія, вугор, омлет томаго, ікра тобіко, лист салату, соус унагі, кунжут, 450 г',p:[380]},
+ {id:'sbu4',cat:'sushi',g:'sbur',n:'Суші бургер з креветкою',d:'Рис, норі, сир філадельфія, креветка, червона ікра тобіко, огірок, соус спайсі, омлет томаго, мікс салату, 450 г',p:[275]},
+ {id:'sbu5',cat:'sushi',g:'sbur',n:'Суші бургер з краб міксом',d:'Рис, норі, сир філадельфія, огірок, лист салату, краб мікс, соуси унагі та спайсі, 450 г',p:[345]},
+ {id:'set1',cat:'set',n:'Сет 1 «Сім Клинків»',d:'Макі: Сяке, Магуро, Унагі, Тай, Хотате, Кані, Чука, 1050 г',p:[1130]},
+ {id:'set2',cat:'set',n:'Сет 2 «Шлях Бусідо»',d:'Філадельфія класична з лососем, Бусідо, Хаторі, Туна Кандзі, 1100 г',p:[1430]},
+ {id:'set3',cat:'set',n:'Сет 3 «Крило Дракона»',d:'Класична Філадельфія з лососем, Міямото, Хатамото, 800 г',p:[1100]},
+ {id:'set4',cat:'set',n:'Сет 4 «Клан Сяке»',d:'Філадельфія класична з лососем, Сяке Макі, гункан з лососем, нігірі з лососем, 550 г',p:[860]},
+ {id:'set5',cat:'set',n:'Сет 5 «Клан Вогню»',d:'Темпура: Тора, Кумо, Унагі, Туна, 1400 г',p:[1350]},
+ {id:'set6',cat:'set',n:'Сет 6 «Подих Фудзін»',d:'Куро Хана, Хатамото, Такеда, 825 г',p:[1200]},
+ {id:'set7',cat:'set',n:'Сет 7 «Самурай»',d:'Філадельфія класична з креветкою, Бусідо, Туна Кандзі, Сакура-но-міті, 1100 г',p:[1450]},
+ {id:'set8',cat:'set',n:'Сет 8 «Імператор»',d:'Філадельфія класична з креветкою, Ярі, Кіото, Туна Кандзі, Хаторі, Сакана, 3 гункани з чукою, 1860 г',p:[2400]},
+ {id:'set9',cat:'set',n:'Сет 9 «Тінь Сакури»',d:'Класична Філадельфія з креветкою, з лососем і з вугрем, Туна Кандзі, Ярі, 1500 г',p:[1700]},
+ {id:'set10',cat:'set',n:'Сет 10 «Тінь Самурая»',d:'Запечений рол з креветками, Темпура Тора, Унагі Темпура, 850 г',p:[1100]},
+ {id:'bur1',cat:'burger',n:'Чикен Бургер',d:'Булочка, куряча котлета, лист салату, помідор, маринована цибуля, маринований огірок, сир чедер, сирний соус, картопля фрі',p:[209]},
+ {id:'bur2',cat:'burger',n:'Дабл Чикен Бургер',d:'Булочка, дві курячі котлети, лист салату, помідор, маринована цибуля, маринований огірок, сир чедер, сирний соус, картопля фрі',p:[249]},
+ {id:'bur3',cat:'burger',n:'Бургер Beef',d:'Булочка, яловича котлета, лист салату, помідор, маринована цибуля, маринований огірок, сир чедер, соус барбекю, картопля фрі',p:[229]},
+ {id:'bur4',cat:'burger',n:'Бургер Дабл Beef',d:'Булочка, дві яловичі котлети, лист салату, помідор, маринована цибуля, маринований огірок, сир чедер, соус барбекю, картопля фрі',p:[269]},
+ {id:'bur5',cat:'burger',n:'Бургер з куркою кріспі',d:'Булочка, куряче філе панко, лист салату, помідор, маринована цибуля, маринований огірок, сир чедер, соус тартар, картопля фрі',p:[219]},
+ {id:'bur6',cat:'burger',n:'Бургер з королівською креветкою',d:'Булочка, креветка в клярі, лист салату, помідор, маринований огірок, сир чедер, соус королівський, пармезан, картопля фрі',p:[265]},
+ {id:'pan1',cat:'kit',g:'main',n:'Сковорідка з куркою',d:'Куряче філе, шампіньйони, цибуля марс, болгарський перець, вершковий соус, пармезан',p:[225]},
+ {id:'pan2',cat:'kit',g:'main',n:'Сковорідка зі свининою',d:'Вирізка свинини, шампіньйони, цибуля марс, спаржа, червоний соус, пармезан',p:[235]},
+ {id:'pan3',cat:'kit',g:'main',n:'Сковорідка з яловичиною',d:'Яловича вирізка, шампіньйони, цибуля марс, болгарський перець, вершковий соус, пармезан',p:[245]},
+ {id:'ribs',cat:'kit',g:'main',n:'Свинячі реберця BBQ',d:'Реберця, картопля по-селянськи, соус BBQ',p:[330]},
+ {id:'wing',cat:'kit',g:'main',n:'Крила в соєво-медовому соусі',d:'300 г',p:[275]},
+ {id:'fish',cat:'kit',g:'main',n:'Стейк лосося',d:'Стейк лосося, овочевий гарнір, соус тартар, 300 г',p:[480]},
+ {id:'sou1',cat:'kit',g:'soup',n:'Том Ям з креветками',d:'Бульйон Том Ям, креветки, цибуля, локшина удон, рис, гриби шитаке, морква, куряче яйце, 500 мл',p:[245]},
+ {id:'sou2',cat:'kit',g:'soup',n:'Місо суп з куркою',d:'Курячий бульйон місо, куряче філе, морква, цибуля, гриби шитаке, куряче яйце, локшина удон, 500 мл',p:[235]},
+ {id:'sou3',cat:'kit',g:'soup',n:'Місо суп з лососем',d:'Рибний бульйон місо, локшина удон, гриби шитаке, куряче яйце, лосось, цибуля, 500 мл',p:[245]},
+ {id:'wok1',cat:'kit',g:'wok',n:'Локшина WOK з морським міксом',d:'Солодкий перець, цибуля порей, цибуля марс, шитаке, пармезан, соус WOK, 300 г',p:[260,260],s:['Удон','Фунчоза']},
+ {id:'wok2',cat:'kit',g:'wok',n:'Локшина WOK з лососем',d:'Солодкий перець, цибуля порей, цибуля марс, шитаке, пармезан, соус WOK, 300 г',p:[250,250],s:['Удон','Фунчоза']},
+ {id:'wok3',cat:'kit',g:'wok',n:'Локшина WOK з куркою',d:'Солодкий перець, цибуля порей, цибуля марс, шитаке, пармезан, соус WOK, 300 г',p:[240,240],s:['Удон','Фунчоза']},
+ {id:'tya1',cat:'kit',g:'wok',n:'Тяхан з куркою та овочами',d:'Рис, цибуля, морква, солодкий перець, шитаке, куряче філе, японський омлет, соус унагі, кунжут, пармезан, 350 г',p:[220]},
+ {id:'tya2',cat:'kit',g:'wok',n:'Тяхан з креветкою та овочами',d:'Рис, цибуля, морква, солодкий перець, шитаке, креветка, японський омлет, соус унагі, кунжут, пармезан, 350 г',p:[235]},
+ {id:'tya3',cat:'kit',g:'wok',n:'Тяхан з лососем та овочами',d:'Рис, цибуля, морква, солодкий перець, шитаке, лосось, японський омлет, соус унагі, кунжут, пармезан, 350 г',p:[225]},
+ {id:'sal6',cat:'kit',g:'salad',n:'Салат з креветкою панко',d:'Лист салату, креветка панко, чері, яйце, соус цезар, пармезан, 290 г',p:[240]},
+ {id:'sal7',cat:'kit',g:'salad',n:'Салат з лососем та сиром Філадельфія',d:'Лист салату, слайси лосося, авокадо, сир філадельфія, салат чука, горіховий соус, 290 г',p:[260]},
+ {id:'sal8',cat:'kit',g:'salad',n:'Салат Чука',d:'Чука, горіховий соус, кунжут, лимон, 230 г',p:[150]},
+ {id:'pas1',cat:'kit',g:'pasta',n:'Паста з куркою та грибами',d:'Філе, шампіньйони, червона цибуля, вершковий соус, пармезан, 450 г',p:[240]},
+ {id:'pas2',cat:'kit',g:'pasta',n:'Паста Карбонара',d:'Обсмажений бекон, червона цибуля, вершковий соус, пармезан, курячий жовток, 450 г',p:[225]},
+ {id:'pas3',cat:'kit',g:'pasta',n:'Паста з лососем та чері',d:'Лосось, чері, вершковий соус, червона цибуля, пармезан, 450 г',p:[255]},
+ {id:'sal1',cat:'kit',g:'salad',n:'Цезар з куркою',d:'Лист салату, курка, чері, перепелине яйце, пармезан, соус, 260 г',p:[225]},
+ {id:'sal2',cat:'kit',g:'salad',n:'Цезар з креветкою',d:'Лист салату, креветка, чері, перепелине яйце, пармезан, соус, 260 г',p:[235]},
+ {id:'sal3',cat:'kit',g:'salad',n:'Салат з морепродуктами',d:'Лист салату, морепродукти, чері, пармезан, соус, 300 г',p:[295]},
+ {id:'sal4',cat:'kit',g:'salad',n:'Салат грецький',d:'Лист салату, помідор, огірок, перець, фета, оливки, червона цибуля, соус, 400 г',p:[210],veg:1},
+ {id:'sal5',cat:'kit',g:'salad',n:'Салат з печінкою та беконом',d:'Лист салату, смажена печінка, смажений бекон, чері, соус, арахіс, 380 г',p:[245]},
+ {id:'bre1',cat:'kit',g:'morn',n:'Англійський сніданок з картоплею',d:'3 яйця, картопля по-селянськи, мисливські ковбаски, 2 шматочки хліба',p:[260]},
+ {id:'bre2',cat:'kit',g:'morn',n:'Англійський сніданок з огірком',d:'3 яйця, огірок, мисливські ковбаски, 2 шматочки хліба',p:[260]},
+ {id:'frie',cat:'snack',n:'Картопля фрі',d:'100 г',p:[109]},
+ {id:'wedg',cat:'snack',n:'Картопля по-селянськи',d:'100 г',p:[119]},
+ {id:'dips',cat:'snack',n:'Картопляні діпи',d:'100 г',p:[119]},
+ {id:'nugg',cat:'snack',n:'Нагетси',d:'Хрусткі нагетси',p:[89,169,269],s:['6 шт','10 шт','20 шт']},
+ {id:'onio',cat:'snack',n:'Цибулеві кільця',d:'Хрусткі цибулеві кільця',p:[139,229],s:['10 шт','20 шт']},
+ {id:'stic',cat:'snack',n:'Сирні палички',d:'Хрусткі сирні палички',p:[159,239],s:['6 шт','10 шт']},
+ {id:'comb',cat:'snack',n:'Хрустке комбо',d:'Цибулеві кільця 10 шт, нагетси 10 шт, сирні палички 6 шт',p:[349]},
+ {id:'squi',cat:'snack',n:'Кільця кальмара у паніровці',d:'Із соусом тартар, 200 г',p:[249]},
+ {id:'stri',cat:'snack',n:'Стріпси курячі',d:'З кетчупом, 200 г',p:[225]},
+ {id:'cris',cat:'snack',n:'Крильця Кріспі',d:'Із соусом BBQ, 200 г',p:[239]},
+ {id:'chip',cat:'snack',n:'Хрусткі рисові чипси',d:'30 г',p:[109]},
+ {id:'pb1',cat:'snack',n:'Пивна дошка 1',d:'Грінки, сир коса, фісташки, нагетси, 400 г',p:[429],f:0},
+ {id:'pb2',cat:'snack',n:'Пивна дошка 2',d:'Цибулеві кільця, кільця кальмара, арахіс, кабаноси, 400 г',p:[449],f:0},
+ {id:'veg',cat:'snack',n:'Овочі гриль',d:'100 г',p:[110],f:0},
+ {id:'foc',cat:'snack',n:'Фокача',d:'Порція',p:[110],f:0},
+ {id:'bred',cat:'snack',n:'Хліб',d:'Ціна за шматочок',p:[5],f:0},
+ {id:'sauc',cat:'snack',n:'Соус',d:'Порція 45 г, оберіть смак',p:[45,45,45,45,45,45,45,45,45,45,45],f:0,s:['Кетчуп','Тартар','Бургерний','Кисло-солодкий','Манго-чилі','Трюфельний','Сирний чедер','Карі','Мехікано','Сирний','Часниковий']},
+];
+const CATS=[['pizza','Піца'],['sushi','Суші'],['set','Сети'],['burger','Бургери'],['kit','Кухня'],['snack','Закуски']];
+const SIZE=['35 см','45 см'];
+const opts=m=>m.p[1]?m.s||SIZE:0;
+/* Фільтри: піца за складом, решта за групою g */
+const has=re=>m=>re.test(m.n+' '+m.d),grp=(...a)=>a.map(([g,n])=>[g,n,m=>m.g===g]);
+const SUBS={
+ pizza:[['all','Усі',()=>1],['meat','М’ясні',has(/салямі|ковбаск|шинка|бекон|папероні|прошуто|чорізо/i)],['chick','З куркою',has(/курк|філе/i)],['sea','Морські',has(/лосось|креветк/i)],['veg','Без м’яса',m=>m.veg],['hot','Гострі',m=>m.tag==='Гостра']],
+ sushi:grp(['roll','Роли'],['bake','Запечені'],['temp','Темпура'],['maki','Макі'],['gun','Гункани'],['sbur','Суші бургери']),
+ kit:grp(['main','М’ясо й риба'],['soup','Супи'],['wok','WOK і тяхан'],['pasta','Паста'],['salad','Салати'],['morn','Сніданки'])};
+
+/* ===== Малюнки ===== */
+const TOP={
+ pep:'<circle r="11" fill="#8d1a12" cy="1.5"/><circle r="10.5" fill="#c8372a"/><circle r="8" fill="#d84c39"/><path d="M-4-3h2M3 2h2M-2 4h2M3-4h1" stroke="#f3a08c" stroke-width="2" stroke-linecap="round"/>',
+ tom:'<circle r="11" fill="#b32015" cy="1.5"/><circle r="10.5" fill="#e2412e"/><circle r="7.5" fill="#f27a5c"/><path d="M0-7V7M-6-3.5 6 3.5M-6 3.5 6-3.5" stroke="#e2412e" stroke-width="2.4"/>',
+ bas:'<path d="M-13 0C-6-10 6-10 13 0 6 10-6 10-13 0" fill="#2f7a35"/><path d="M-13 0C-6-10 6-10 13 0Z" fill="#46994a"/><path d="M-12 0H11" stroke="#1f5a27" stroke-width="1.2"/>',
+ moz:'<path d="M-11 1C-12-9-1-11 5-9 14-7 13 5 7 9-1 13-10 10-11 1" fill="#fff6dc"/><path d="M-6-3C-3-7 3-7 6-4" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ mus:'<path d="M-11 0C-11-13 11-13 11 0 8 3 5 1 4 1L5 9H-5L-4 1C-6 1-9 3-11 0" fill="#a98362"/><path d="M-9-1C-8-10 8-10 9-1 6 0 4-1 3-1L3 7H-3L-3-1C-5-1-7 0-9-1" fill="#f1dfc6"/>',
+ ham:'<rect x="-9" y="-7" width="18" height="15" rx="3" fill="#cf6b6b"/><rect x="-9" y="-8" width="18" height="14" rx="3" fill="#f2a19c"/><path d="M-5-4 4 2" stroke="#fbd0cb" stroke-width="2.5" stroke-linecap="round"/>',
+ chi:'<path d="M-10 2C-9-8 0-10 7-7 13-3 9 7 2 8-5 10-10 8-10 2" fill="#c98b45"/><path d="M-8 0C-7-7 0-8 6-5 10-2 7 4 1 5-4 7-8 5-8 0" fill="#f0c98a"/>',
+ pin:'<path d="M-10 6 0-10 10 6C4 10-4 10-10 6" fill="#d99a14"/><path d="M-8 4 0-9 8 4C3 7-3 7-8 4" fill="#ffd84a"/><path d="M0-6V5M-4 0-5 4M4 0 5 4" stroke="#e8ae25" stroke-width="1.4"/>',
+ oli:'<circle r="6" fill="none" stroke="#2c2630" stroke-width="5"/><path d="M-5-4A6 6 0 0 1 2-7" stroke="#79708a" stroke-width="1.6" fill="none"/>',
+ jal:'<circle r="7.5" fill="#c9e08a" stroke="#4b8a2c" stroke-width="3.5"/><circle cx="-2" cy="-1" r="1.4" fill="#fffbe0"/><circle cx="3" cy="1" r="1.4" fill="#fffbe0"/>',
+ oni:'<path d="M-11 4C-8-9 8-9 11 4" fill="none" stroke="#a23a73" stroke-width="4" stroke-linecap="round"/><path d="M-11 4C-8-9 8-9 11 4" fill="none" stroke="#f0c6dd" stroke-width="1.6" stroke-linecap="round"/>',
+ blu:'<path d="M-9 0C-9-8 5-9 8-3 11 5 0 9-5 7-8 6-9 4-9 0" fill="#fff2cf"/><circle cx="-2" cy="-2" r="2.4" fill="#6f93a8"/><circle cx="3" cy="2" r="1.8" fill="#6f93a8"/>',
+ che:'<path d="M-9 5C-10-6 2-10 9-4 11 5 2 9-9 5" fill="#ee9a26"/>'};
+const rnd=s=>()=>(s=(s*16807)%2147483647)/2147483647;
+const pizza=(tops,seed,cream,sauce)=>{
+ const r=rnd(seed*7919+11),n=22;let s='<circle r="97" fill="#a85a1c"/><circle r="95" fill="#dd9a4a"/><circle r="90" fill="#ecb566"/>';
+ for(let i=0;i<20;i++){const a=r()*6.283,q=88+r()*4;s+=`<circle cx="${(Math.cos(a)*q).toFixed(1)}" cy="${(Math.sin(a)*q).toFixed(1)}" r="${(2+r()*4).toFixed(1)}" fill="#8f4a17" opacity=".4"/>`}
+ s+='<circle r="82" fill="'+(cream?'#f0dcae':'#bf2f1c')+'"/><circle r="77" fill="'+(cream?'#fae5a8':'#f7cb62')+'"/>';
+ for(let i=0;i<16;i++){const a=r()*6.283,q=r()*66;s+=`<circle cx="${(Math.cos(a)*q).toFixed(1)}" cy="${(Math.sin(a)*q).toFixed(1)}" r="${(5+r()*9).toFixed(1)}" fill="${i%3?'#ffe08c':'#e9a63c'}" opacity=".65"/>`}
+ for(let i=0;i<n;i++){const a=i*2.39996+seed,q=66*Math.sqrt((i+.4)/n);
+  s+=`<g transform="translate(${(Math.cos(a)*q).toFixed(1)} ${(Math.sin(a)*q).toFixed(1)}) rotate(${(r()*360)|0})">${TOP[tops[i%tops.length]]}</g>`}
+ if(sauce)s+=`<path d="M-62-24Q-30-50 4-58M-68 4Q-20-34 46-46M-60 32Q0-16 66-14M-36 56Q14 14 66 16M6 66Q34 44 56 40" stroke="${sauce}" stroke-width="4.5" fill="none" stroke-linecap="round" opacity=".9"/>`;
+ return s};
+const cuts='<path d="M0-92V92M-92 0H92M-65-65 65 65M-65 65 65-65" stroke="#8f4a17" stroke-width="1.3" opacity=".45"/>';
+const FOTO={};
+const src=f=>FOTO[f]||`foto/${f}.jpg`;
+const art=m=>m.f===0?'<div class="nofoto" aria-hidden="true">侍</div>':`<img src="${src(m.f||m.id)}" alt="" width="520" height="390" loading="lazy">`;
+
+const $=i=>document.getElementById(i);
+/* Самурай із піцою замість щита */
+const row=n=>Array.from({length:n},(_,i)=>i);
+const flip=s=>s+`<g transform="translate(600 0) scale(-1 1)">${s}</g>`;
+const sword=`<g transform="translate(300 330) rotate(-42)"><rect x="-9" y="-190" width="18" height="420" rx="8" fill="#2c1a22"/><ellipse cy="-196" rx="27" ry="8" fill="#ecb84f"/><rect x="-11" y="-326" width="22" height="126" rx="6" fill="#f5e8d0"/><path d="M-11-318 11-296-11-274 11-252-11-230 11-208M11-318-11-296 11-274-11-252 11-230-11-208" stroke="#8c1710" stroke-width="6" fill="none"/><rect x="-13" y="-332" width="26" height="12" rx="4" fill="#ecb84f"/></g>`;
+const neck=row(4).reverse().map(i=>`<path d="M${178-i*14} 238Q300 200 ${422+i*14} 238L${446+i*21} ${302+i*23}Q300 ${344+i*26} ${154-i*21} ${302+i*23}Z" fill="${i%2?'#d2271b':'#43303c'}" stroke="#ecb84f" stroke-width="4"/>`).join('');
+const sode=`<g transform="translate(34 398) rotate(-9)">${row(6).map(i=>`<rect x="${-i*3}" y="${i*29}" width="${140+i*4}" height="33" rx="6" fill="${i%2?'#43303c':'#d2271b'}"/><path d="M${8-i*3} ${i*29+25}H${132+i*2}" stroke="#ecb84f" stroke-width="5" stroke-dasharray="7 7"/>`).join('')}<rect x="-4" y="-10" width="148" height="16" rx="6" fill="#ecb84f"/></g>`;
+const horn='<path d="M284 172C232 150 176 96 190 14 212 78 250 108 300 128Z" fill="#ecb84f"/><path d="M190 14C212 78 250 108 300 128L298 140C244 120 204 84 190 14" fill="#ffe09a"/>';
+const hand=`<g transform="translate(150 548) rotate(-14)"><path d="M-60 34Q-66-22-22-32L8-26 10 44-40 62Z" fill="#43303c" stroke="#ecb84f" stroke-width="4"/>${row(4).map(i=>`<rect x="-12" y="${-32+i*21}" width="${54-Math.abs(i-1)*4}" height="22" rx="11" fill="#2c1a22"/><rect x="-10" y="${-31+i*21}" width="${46-Math.abs(i-1)*4}" height="14" rx="7" fill="#604654"/>`).join('')}</g>`;
+const petals=[[90,0],[210,-4],[330,-8],[470,-2],[560,-6],[400,-11]].map(([x,t],i)=>`<g transform="translate(${x} 0)"><path class="petal" style="animation-delay:${t}s;animation-duration:${11+i}s" d="M0-9C8-7 8 5 0 10-8 5-8-7 0-9" fill="#ffc9c4"/></g>`).join('');
+$('heroPic').innerHTML=`<svg class="sam" viewBox="0 0 600 660" role="img" aria-label="Самурай у шоломі тримає піцу як щит на тлі червоного сонця">
+<defs><linearGradient id="sun" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f4502f"/><stop offset="1" stop-color="#d2271b"/></linearGradient><linearGradient id="hel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#745565"/><stop offset="1" stop-color="#2f1d27"/></linearGradient></defs>
+<circle cx="300" cy="272" r="258" fill="url(#sun)"/>${flip(sword)}
+<path d="M140 400Q300 340 460 400L520 660H80Z" fill="#43303c"/>${flip(sode)}${neck}
+<path d="M200 240H400L386 336Q300 412 214 336Z" fill="#170d10"/>
+<path d="M216 254Q300 276 384 254L380 306Q300 322 220 306Z" fill="#e6b184"/><path d="M216 254Q300 276 384 254L383 268Q300 292 217 268Z" fill="#a8683f"/>
+<path d="M224 268 286 288 284 298Q250 292 226 280ZM376 268 314 288 316 298Q350 292 374 280Z" fill="#21130f"/>
+<path d="M240 293Q258 284 280 299 258 307 240 293ZM360 293Q342 284 320 299 342 307 360 293Z" fill="#fff"/><circle cx="263" cy="297" r="5.5" fill="#21130f"/><circle cx="337" cy="297" r="5.5" fill="#21130f"/>
+<path d="M218 304Q262 306 284 322L300 296 316 322Q338 306 382 304L376 352Q348 404 300 412 252 404 224 352Z" fill="#d2271b"/><path d="M300 296 316 322Q338 306 382 304L376 352Q348 404 300 412Z" fill="#a51c13"/>
+<path d="M284 322 300 296 316 322 310 334H290Z" fill="#ec4a35"/><path d="M252 362Q300 338 348 362 340 390 300 390 260 390 252 362Z" fill="#21130f"/><path d="M262 361Q300 345 338 361L334 370Q300 358 266 370ZM274 383Q300 376 326 383 300 389 274 383Z" fill="#fff6e2"/>
+<path d="M290 340Q250 338 232 366 262 352 292 350ZM310 340Q350 338 368 366 338 352 308 350Z" fill="#fff6e2"/>
+<path d="M182 236C178 92 422 92 418 236Q300 196 182 236Z" fill="url(#hel)"/><path d="M300 126V206M258 134Q240 170 238 212M342 134Q360 170 362 212M222 158Q206 190 206 224M378 158Q394 190 394 224" stroke="#ecb84f" stroke-width="3.5" fill="none"/>
+<path d="M172 234Q300 190 428 234L440 264Q300 218 160 264Z" fill="#ecb84f"/><path d="M168 246Q300 202 432 246L440 264Q300 218 160 264Z" fill="#b87b24"/>
+${flip('<path d="M178 232Q136 222 122 254 132 288 172 284Z" fill="#d2271b" stroke="#ecb84f" stroke-width="5"/>')}${flip(horn)}
+<circle cx="300" cy="160" r="30" fill="#ecb84f"/><circle cx="300" cy="160" r="23" fill="#d2271b"/><path d="M286 152Q300 144 314 152L300 176Z" fill="#ffd35e"/><circle cx="296" cy="156" r="3" fill="#8c1710"/><circle cx="305" cy="158" r="3" fill="#8c1710"/>
+<ellipse cx="300" cy="566" rx="166" ry="164" fill="#0b0507" opacity=".5"/>
+<g transform="translate(300 552) scale(1.66)">${pizza(['pep','moz','pep','bas','pep','oli'],5)}${cuts}</g>${flip(hand)}${petals}</svg>`;
+$('feastPic').innerHTML=['set8','diav','set9'].map(f=>`<img src="${src(f)}" alt="" width="520" height="390" loading="lazy">`).join('');
+
+/* ===== Стан ===== */
+const uah=n=>n.toLocaleString('uk-UA')+' грн';
+const pl=n=>{const a=n%10,b=n%100;return n+' '+(a===1&&b!==11?'страва':a>1&&a<5&&(b<12||b>14)?'страви':'страв')};
+let cart={},cat='pizza',sub='all';const size={};
+const find=k=>{const [id,s]=k.split(':'),m=MENU.find(x=>x.id===id);return m&&m.p[s]?{m,s:+s,price:m.p[s]}:null};
+const load=o=>{cart={};for(const k in o||{})if(find(k)&&o[k]>0)cart[k]=Math.min(50,o[k]|0)};
+const save=()=>{try{localStorage.setItem(CFG.key,JSON.stringify(cart))}catch{}};
+const sums=()=>{let n=0,s=0;for(const k in cart){n+=cart[k];s+=cart[k]*find(k).price}
+ const d=$('way-d').checked,fee=d&&s<CFG.free?CFG.fee:0;return{n,s,d,fee,t:s+fee,low:d&&s<CFG.min}};
+const qty=k=>`<div class="qty"><button type="button" data-k="${k}" data-d="-1" aria-label="Менше">−</button><b>${cart[k]}</b><button type="button" data-k="${k}" data-d="1" aria-label="Більше">+</button></div>`;
+
+const drawMenu=()=>{
+ $('tabs').innerHTML=CATS.map(([i,n])=>`<button data-cat="${i}" aria-pressed="${i===cat}">${n}</button>`).join('');
+ const L=SUBS[cat];$('subs').hidden=!L;$('eel').hidden=cat!=='sushi'&&cat!=='set';$('subs').innerHTML=(L||[]).map(([i,n])=>`<button data-sub="${i}" aria-pressed="${i===sub}">${n}</button>`).join('');
+ $('grid').innerHTML=MENU.map((m,i)=>{if(m.cat!==cat||(L&&!L.find(x=>x[0]===sub)[2](m)))return'';const s=size[m.id]||0,o=opts(m),k=m.id+':'+s;
+  return `<article class="item"><div class="pic">${art(m)}</div><h3>${m.n}${m.tag?`<span class="tag">${m.tag}</span>`:m.veg?'<span class="tag">Без м’яса</span>':''}</h3><p>${m.d}</p>${!o?'':o.length>3?`<label class="pick">Смак<select data-pick="${m.id}">${o.map((z,j)=>`<option value="${j}"${j===s?' selected':''}>${z}</option>`).join('')}</select></label>`:`<div class="sizes" role="group" aria-label="Варіант" style="--n:${o.length}">${o.map((z,j)=>`<button data-size="${m.id}" data-s="${j}" aria-pressed="${j===s}">${z}</button>`).join('')}</div>`}<div class="buy${m.p[1]?'':' solo'}"><span class="price">${uah(m.p[s])}</span><span data-slot="${k}"></span></div></article>`}).join('');
+ drawCart()};
+const drawCart=()=>{
+ const o=sums(),empty=!o.n;
+ document.querySelectorAll('[data-slot]').forEach(e=>{const k=e.dataset.slot;e.innerHTML=cart[k]?qty(k):`<button class="add" data-k="${k}" data-d="1" aria-label="Додати: ${find(k).m.n}">Додати</button>`});
+ $('cartsum').textContent=empty?'':' · '+uah(o.s);
+ $('barn').textContent=pl(o.n);$('bars').textContent='Кошик · '+uah(o.s);
+ $('bar').classList.toggle('on',!empty);document.body.classList.toggle('has-cart',!empty);
+ $('lines').innerHTML=empty?'<p class="note">Кошик порожній. Додайте щось із меню.</p>':Object.keys(cart).map(k=>{const f=find(k);return `<div class="row"><div><b>${f.m.n}</b><small>${opts(f.m)?opts(f.m)[f.s]+' · ':''}${uah(f.price*cart[k])}</small></div>${qty(k)}</div>`}).join('');
+ $('form').hidden=empty;$('addrBox').hidden=!o.d;
+ $('totals').innerHTML=`<div class="sum"><span>Страви</span><span>${uah(o.s)}</span></div>${o.d?`<div class="sum"><span>Доставка</span><span>${o.fee?uah(o.fee):'безкоштовно'}</span></div>`:''}<div class="sum t"><span>Разом</span><span>${uah(o.t)}</span></div>${o.low?`<p class="note">Мінімальна сума для доставки ${uah(CFG.min)}. Додайте ще на ${uah(CFG.min-o.s)} або оберіть самовивіз.</p>`:o.fee?`<p class="note">Ще ${uah(CFG.free-o.s)}, і доставка буде безкоштовною.</p>`:''}`;
+ $('send').disabled=o.low};
+$('terms').innerHTML=[['Вартість доставки',uah(CFG.fee)],['Безкоштовно від',uah(CFG.free)],['Мінімальне замовлення',uah(CFG.min)],['Час доставки','45–60 хв']].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');
+
+/* ===== Події ===== */
+const view=done=>{$('cartView').hidden=done;$('doneView').hidden=!done;$('dt').textContent=done?'Замовлення оформлено':'Кошик';$('dlg').scrollTop=0};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset;
+ if(x.cat){cat=x.cat;sub=SUBS[cat]?SUBS[cat][0][0]:'';drawMenu();document.querySelector(`[data-cat="${cat}"]`).focus()}
+ else if(x.sub){sub=x.sub;drawMenu();document.querySelector(`[data-sub="${sub}"]`).focus()}
+ else if(x.size){size[x.size]=+x.s;drawMenu();document.querySelector(`[data-size="${x.size}"][data-s="${x.s}"]`).focus()}
+ else if(x.k){const box=b.closest('dialog')?'#lines':'#grid',n=(cart[x.k]||0)+ +x.d;if(n>0)cart[x.k]=Math.min(50,n);else delete cart[x.k];save();drawCart();
+  (document.querySelector(`${box} [data-k="${x.k}"][data-d="${x.d}"]`)||document.querySelector(`${box} [data-k="${x.k}"]`)||$('close')).focus({preventScroll:true})}
+ else if('open' in x){view(false);$('dlg').showModal()}
+ else if(b.id==='close'||b.id==='again')$('dlg').close()});
+document.addEventListener('change',e=>{const i=e.target.dataset.pick;if(i){size[i]=+e.target.value;drawMenu();document.querySelector(`[data-pick="${i}"]`).focus()}});
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+document.querySelectorAll('[name=way]').forEach(r=>r.addEventListener('change',drawCart));
+const bad=(el,t)=>{el.setAttribute('aria-invalid','true');const s=document.createElement('span');s.className='err';s.textContent=t;el.after(s);return el};
+$("form").addEventListener("input",e=>{if(e.target.getAttribute("aria-invalid")){e.target.removeAttribute("aria-invalid");const n=e.target.nextElementSibling;if(n)n.remove()}});
+$('form').addEventListener('submit',e=>{e.preventDefault();
+ document.querySelectorAll('.err').forEach(x=>x.remove());document.querySelectorAll('[aria-invalid]').forEach(x=>x.removeAttribute('aria-invalid'));
+ const o=sums(),v=i=>$(i).value.trim(),errs=[];if(!o.n||o.low)return;
+ if(!v('name'))errs.push(bad($('name'),'Вкажіть ім’я'));
+ if(!/^(38)?0\d{9}$/.test(v('phone').replace(/\D/g,'')))errs.push(bad($('phone'),'Перевірте номер: потрібно 10 цифр, наприклад 0XX XXX XX XX'));
+ if(o.d&&!v('addr'))errs.push(bad($('addr'),'Вкажіть адресу доставки'));
+ if(errs.length)return errs[0].focus();
+ $('msg').textContent=['Нове замовлення','',...Object.keys(cart).map(k=>{const f=find(k);return `${cart[k]} × ${f.m.n}${opts(f.m)?', '+opts(f.m)[f.s]:''}: ${uah(f.price*cart[k])}`}),'',
+  o.d?`Доставка: ${o.fee?uah(o.fee):'безкоштовно'}`:'Самовивіз',`Разом: ${uah(o.t)}`,`Оплата: ${document.querySelector('[name=pay]:checked').value}`,'',v('name'),v('phone'),...(o.d?[v('addr')]:[]),...(v('note')?['Коментар: '+v('note')]:[])].join('\n');
+ cart={};save();$('form').reset();drawCart();view(true)});
+
+/* ===== Запуск ===== */
+const IDS=['name','phone','addr','note'];
+const start=d=>{let c=d&&d.cart;if(!c)try{c=JSON.parse(localStorage.getItem(CFG.key))}catch{}
+ load(c);if(d&&d.f){IDS.forEach(i=>$(i).value=d.f[i]||'');if(d.p)$('way-p').checked=true;if(d.k)$('pay-k').checked=true}drawMenu()};
+start({});
+}
+</script>
+</body>
+</html>
